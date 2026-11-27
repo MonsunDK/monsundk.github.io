@@ -42,6 +42,8 @@ $headings-line-height: 1.25 !default;
 $border-color: rgba(black, .05);
 $modal-padding: $site-padding-horizontal;
 $modal-inner-padding: 20px;
+$modal-backdrop-bg: $body-bg;
+$modal-backdrop-opacity: .95;
 
 // Buttons
 

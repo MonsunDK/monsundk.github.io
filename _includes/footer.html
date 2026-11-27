@@ -1,53 +1,74 @@
 <footer class="site-footer">
-		<div class="footer-content row">
+		<div class="footer-content">
 
-		<div class="col-sm-4">
-			<address>
-				<ul class="contact-list">
-					<li class="footer-heading">{{ site.title | escape }}</li>
-					{% if site.address %}
-					<li>{{ site.address | escape }}<br>{{ site.address2 | escape }}</li>
-					{% endif %}
-					{% if site.cvr %}
-					<li>CVR: {{ site.cvr }}</li>
-					{% endif %}
-					{% if site.phone %}
-					<li>Tel: {{ site.phone }}</li>
-					{% endif %}
-					{% if site.email %}
-					<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-					{% endif %}
+		<div class="footer-brand">
+			<a class="footer-logo" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+		</div>
+
+		<div class="footer-columns">
+			<div class="footer-col">
+				<div class="footer-subheading">Sider</div>
+				<ul class="footer-menu">
+					<li><a href="{{ '/om' | relative_url }}">Om</a></li>
+					<li><a href="{{ '/kontakt' | relative_url }}">Kontakt</a></li>
 				</ul>
-			</address>
+			</div>
+
+			<div class="footer-col">
+				<div class="footer-subheading">Privatliv</div>
+				<ul class="footer-menu">
+					<li><a href="{{ '/privatlivspolitik' | relative_url }}">Privatlivspolitik</a></li>
+					<li><a href="#" id="cookie-consent-link">Cookie præferencer</a></li>
+				</ul>
+			</div>
+
+			{% assign footer_projects = site.data.projects | where: "published", true %}
+			{% if footer_projects.size > 0 %}
+			<div class="footer-col footer-projects">
+				<div class="footer-subheading">Egne projekter</div>
+				<ul class="footer-menu footer-projects--list">
+					{% for project in footer_projects %}
+					<li>
+						<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+						<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
+					</li>
+					{% endfor %}
+				</ul>
+			</div>
+			{% endif %}
 		</div>
 
-		<div class="col-sm-3">
-			<ul class="footer-menu">
-				<li><span class="material-symbols-outlined">privacy_tip</span> <a href="{{ '/privatlivspolitik' | relative_url }}">Privatlivspolitik</a></li>
-				<li><span class="material-symbols-outlined">cookie</span> <a href="#" id="cookie-consent-link">Cookie præferencer</a></li>
-			</ul>
-		</div>
-
-		<div class="col-sm-3"></div>
-
-		<div class="col-sm-2">
+		<div class="footer-social-col">
 			<ul class="footer-socials">
-
 				<li><a href="https://www.facebook.com/monsun.dk/" target="_blank">{% include svg/facebook.svg %}</a></li>
+				{% comment %}
 				<li><a href="https://www.linkedin.com/company/monsundk/" target="_blank">{% include svg/linkedin-in.svg %}</a></li>
 				<li><a href="https://github.com/MonsunDK" target="_blank">{% include svg/github.svg %}</a></li>
+				{% endcomment %}
 			</ul>
 		</div>
-		
+
 		</div>
 		<!-- COPYRIGHT AREA -->
-			<div class="row">
-				<div class="col-xs-12">
-					<p class="copyright text-center">
-					&copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. Alle rettigheder forbeholdes.
-					</p>
-				</div>
-			</div>
+		<div class="footer-bottom">
+			<address class="footer-contact">
+				{% if site.address %}
+				<span>{{ site.address | strip | escape }}{% if site.address2 %}, {{ site.address2 | strip | escape }}{% endif %}</span>
+				{% endif %}
+				{% if site.cvr %}
+				<span>CVR: {{ site.cvr }}</span>
+				{% endif %}
+				{% if site.phone %}
+				<span>Tel: <a href="tel:{{ site.phone | remove: ' ' }}">{{ site.phone }}</a></span>
+				{% endif %}
+				{% if site.email %}
+				<span><a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+				{% endif %}
+			</address>
+			<p class="copyright">
+				&copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. Alle rettigheder forbeholdes.
+			</p>
+		</div>
 </footer>
 
 

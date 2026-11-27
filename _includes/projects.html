@@ -1,0 +1,28 @@
+{% assign projects = site.data.projects | where: "published", true %}
+{% if projects.size > 0 %}
+<section class="projects-section bg-xlines">
+	<div class="content-wrapper">
+		<h2 class="projects-heading">Egne projekter</h2>
+		<ul class="projects-list">
+			{% for project in projects %}
+			<li class="projects-list--item">
+				<a class="projects-list--link" href="{{ project.url }}" target="_blank" rel="noopener noreferrer">
+					<span class="projects-list--main">
+						<span class="projects-list--title">{{ project.title }}</span>
+						{% if project.description %}
+						<span class="projects-list--description">{{ project.description }}</span>
+						{% endif %}
+					</span>
+					<span class="projects-list--meta">
+						{% if project.domain %}
+						<span class="projects-list--domain">{{ project.domain }}</span>
+						{% endif %}
+						<span class="material-symbols-sharp projects-list--arrow" aria-hidden="true">arrow_outward</span>
+					</span>
+				</a>
+			</li>
+			{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
